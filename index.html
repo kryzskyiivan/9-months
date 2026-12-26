@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#fff5f5">
+  <meta name="theme-color" content="#f8c3ce">
   <meta name="description" content="Маленькая история большой любви.">
   <title>9 месяцев вместе ♡</title>
 
@@ -39,7 +39,7 @@
       --sans: "Manrope", Arial, sans-serif;
 
       --radius: 26px;
-      --content-width: 760px;
+      --content-width: 1200px;
     }
 
     *,
@@ -1508,7 +1508,7 @@
       }
     }
 
-    @media (min-width: 760px) {
+    @media (min-width: 768px) {
       .hero-content {
         width: min(100% - 60px, 700px);
       }
@@ -1666,6 +1666,285 @@
       }
     }
   </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap">
+<style id="love-paper-style">
+/* Бумага, свет и блики */
+:root {
+  --hand: "Caveat","Segoe Print",cursive;
+  --text: #502738;
+  --muted: #795765;
+  --rose-dark: #a23e60;
+  --rose-deep: #7d2947;
+  --rose: #ce6989;
+  --glass: rgba(255,253,249,.7);
+}
+html { overflow-x:clip }
+body { isolation:isolate; background:#fff6ee; overflow-x:clip }
+body::before, body::after {
+  content:""; position:fixed; inset:-10%; pointer-events:none; z-index:-3;
+  background:
+    radial-gradient(ellipse 42% 48% at 18% 24%, #f6bed2a8, transparent),
+    radial-gradient(ellipse 35% 45% at 92% 70%, #f7bfd28f, transparent),
+    radial-gradient(ellipse at 42% 55%, #fffdf6, transparent 75%),
+    linear-gradient(148deg,#fff1f4,#fff2dd 72%,#ffe8ec);
+  animation: softMorning 22s ease-in-out infinite alternate;
+}
+body::after {
+  z-index:-2;
+  background:
+    radial-gradient(ellipse 24% 31% at 13% 70%, #ffefcbd9,transparent),
+    radial-gradient(ellipse 27% 32% at 70% 22%, #fffdf3,transparent),
+    radial-gradient(ellipse 27% 30% at 57% 94%, #ffd1de88,transparent);
+  animation: softMorning 17s -8s ease-in-out infinite alternate-reverse;
+}
+@keyframes softMorning {
+  from { transform:translate3d(-5%, -3%, 0); opacity:.72 }
+  to { transform:translate3d(5%, 4%, 0); opacity:1 }
+}
+.floating-hearts { z-index:-1 }
+.floating-heart { color:#bc436d; animation-name:paperFloat }
+.floating-heart:nth-child(even) {
+  background:#cc8b48; clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}
+.floating-heart:nth-child(even) svg { display:none }
+.floating-heart:nth-child(n+15) { display:none }
+@keyframes paperFloat {
+  0%,100% { opacity:0 }
+  0% { transform:translate3d(0,0,0) scale(.5) }
+  20%,70% { opacity:.19 }
+  50% { transform:translate3d(var(--drift),-57vh,0) scale(.85) rotate(-17deg); opacity:.28 }
+  100% { transform:translate3d(0,-115vh,0) scale(.55) rotate(25deg) }
+}
+/* Подвеска и циферблат */
+.hero { padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom)) }
+.hero-mark { width:clamp(170px,28svh,260px); height:auto; aspect-ratio:260/147; margin-bottom:8px }
+.hero-mark .jewel { transform-origin:130px 88px; animation:jewelBeat 3s ease-in-out infinite; }
+@keyframes jewelBeat {
+  0%,40%,100% { transform:scale(1) }
+  12% { transform:scale(1.065) }
+  22% { transform:scale(1.01) }
+  29% { transform:scale(1.04) }
+}
+.hero-date {
+  border:none; background:none; padding:0; margin-bottom:18px;
+  font-size:11px; font-weight:700; letter-spacing:.2em; gap:13px;
+}
+.hero-date::before,.hero-date::after { width:33px; height:1px; border-radius:0; background:#c97f8f99 }
+.hero-title { font-size:clamp(30px,9.7vw,69px); line-height:1.04; letter-spacing:-.036em }
+.hero-title .ampersand { margin-block:3px 6px; font-size:.75em }
+.hero-anniversary,.timeline-ending p,.letter-signature {
+  font:500 clamp(31px,8.6vw,43px)/1.14 var(--hand); color:var(--rose-dark);
+}
+.hero-anniversary { margin-top:18px; transform:rotate(-2deg) }
+.hero-subtitle { margin-top:10px; text-wrap:balance }
+.hero-subtitle:empty,.hero-anniversary:empty,.memory-title:empty,.memory-text:empty,.section-description:empty { display:none }
+.counter-wrapper.glass {
+  background:none; border:none; box-shadow:none; padding:0;
+  backdrop-filter:none; -webkit-backdrop-filter:none; margin-top:26px;
+}
+.counter-caption { margin:0 0 12px; font-weight:600; letter-spacing:.035em }
+.counter { align-items:center; gap:clamp(1px, .7vw, 5px) }
+.counter-item {
+  padding:15px 0 13px; gap:6px; border-radius:19px;
+  border:1px solid #fff; background:linear-gradient(145deg,#fffefaed,#fff8fa75);
+  box-shadow:inset 0 0 17px #ffffffc9,0 2px 3px #8e28400b,0 12px 24px #a0385d14,0 0 20px #fff9f6b3;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.counter-separator { font-size:23px; color:#b75472; padding-bottom:17px }
+.counter-label { color:#80505b; font-weight:600 }
+.counter-value { font-size:clamp(29px,8.5vw,43px); letter-spacing:-.025em }
+#days { font-size:clamp(26px,8.5vw,43px) }
+#seconds { color:#b83d62 }
+.scroll-link { margin-top:25px }
+@media(max-height:710px) {
+  .hero-mark { width:155px }
+  .hero-date,.hero-mark { margin-bottom:9px }
+  .hero-anniversary,.counter-wrapper.glass,.scroll-link { margin-top:15px }
+  .counter-item { padding-block:11px }
+}
+/* Отпечатки с бумажным скотчем */
+.timeline { gap:52px; padding-right:5px }
+.memory { --tilt:-1.45deg; --strip:-6deg; --tape:#ecc3c0bd; min-width:0 }
+.memory:nth-child(even) { --tilt:1.35deg; --strip:6deg; --tape:#e9d3a9ba }
+.memory:nth-child(3n) { --strip:1deg; --tape:#edbdcead }
+.memory-card.glass {
+  display:flex; flex-direction:column; padding:clamp(11px,3vw,16px);
+  border:1px solid #fff; border-radius:6px; background:linear-gradient(135deg,#fff 20%,#fffcf6);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  box-shadow:0 1px 2px #4e25301c,0 5px 8px -4px #7f433c35,0 19px 34px -15px #8b405c47;
+  transform:rotate(var(--tilt)); transition:transform .47s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+  cursor:pointer; outline-offset:6px;
+}
+.memory-card::before {
+  content:""; position:absolute; z-index:1; top:-11px; left:50%; width:29%; height:24px;
+  transform:translateX(-50%) rotate(var(--strip)); pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 2px,#ffffff31 2px 3px),var(--tape);
+  clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,1% 100%,2% 76%,0 53%,2% 30%);
+}
+.memory-photo { order:-1; border-radius:3px; aspect-ratio:4/5 }
+.memory-header { padding:15px 5px 0; gap:5px; align-items:baseline }
+.memory-month { font:600 clamp(21px,5.75vw,28px)/1.08 var(--hand); overflow-wrap:anywhere }
+.memory-year { color:#896574; font-size:10px }
+.memory-body { padding:6px 6px 12px }
+.memory-title { font:600 clamp(27px,7vw,34px)/1.1 var(--hand); overflow-wrap:anywhere }
+.memory-text { font:400 clamp(22px,5.75vw,26px)/1.22 var(--hand); color:#624350; margin-top:5px }
+.memory-card.is-lifted,.memory-card:focus-visible {
+  transform:translateY(-7px) rotate(0);
+  box-shadow:0 3px 7px #56262c14,0 26px 40px -13px #9139584a;
+}
+@media(hover:hover) and (pointer:fine) {
+  .memory-card.glass:hover { transform:translateY(-7px) rotate(0); box-shadow:0 3px 7px #56262c14,0 26px 40px -13px #9139584a }
+}
+.quiz-card.glass { box-shadow:inset 0 0 0 5px #fff9,0 16px 50px #96405f17 }
+.feedback-title,.letter-title { font:600 30px/1.1 var(--hand) }
+.letter-title { font-size:clamp(34px,9vw,46px) }
+.primary-button { background:linear-gradient(150deg,#c45b7e,#a63759) }
+/* Обложка альбома */
+:root { --content-width:1200px; --page: min(91%,1200px) }
+body { background:#f7d8d1 }
+body::before {
+  background:
+    radial-gradient(ellipse 42% 52% at 9% 23%,#eb89a8bf, transparent),
+    radial-gradient(ellipse 38% 50% at 88% 76%,#ee97aece,transparent),
+    radial-gradient(ellipse 45% 45% at 32% 89%,#ffda9da6,transparent),
+    linear-gradient(138deg,#fbd0d9,#ffe8ce 52%,#f6b8cf);
+}
+body::after {
+  inset:0; animation:none;
+  background:radial-gradient(#9b39561a .9px, transparent 1.2px) 0 0/19px 19px,
+             radial-gradient(ellipse 45% 60% at 56% 45%,#fff5dfa6,transparent);
+}
+.garden { position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden; user-select:none }
+.garden::before {
+  content:""; position:absolute; inset:12px; border:1px solid #fff9; border-radius:28px;
+  outline:1px dashed #b348602d; outline-offset:5px;
+}
+.edge { width:clamp(115px,14vw,300px); height:100%; position:absolute; top:0; left:-2vw; opacity:.72 }
+.edge.right { left:auto; right:-2vw; transform:rotate(180deg) }
+.edge>svg { position:absolute; width:100%; height:auto; overflow:visible }
+.edge .sprig { bottom:2%; transform:rotate(14deg) }
+.edge .wash { top:3%; left:-4%; transform:rotate(-18deg); opacity:.58 }
+.edge .stars { top:39%; width:66%; left:16% }
+.edge-note { display:none }
+.floating-heart:nth-child(3n) {
+  background:linear-gradient(115deg,#c7587c,#fff0d6); border-radius:100% 0 100% 8%; clip-path:none;
+}
+.floating-heart:nth-child(3n) svg { display:none }
+.hero::before { display:none }
+.hero-content {
+  background:linear-gradient(145deg,#fffdfaeb,#fff6eccc);
+  box-shadow:inset 0 0 0 7px #fff8,0 16px 42px -16px #853b5152;
+  outline:1px dashed #bd795a52; outline-offset:-11px;
+  border-radius:22px; padding:24px 14px; position:relative;
+}
+.hero-content::before {
+  content:""; position:absolute; left:50%; top:-12px; width:26%; height:27px;
+  background:repeating-linear-gradient(45deg,#ffffff22 0 3px,transparent 3px 6px),#edb6b5c9;
+  transform:translateX(-50%) rotate(-3deg);
+}
+.hero { padding-block:max(38px,env(safe-area-inset-top)) max(34px,env(safe-area-inset-bottom)) }
+.hero-subtitle { margin-inline:auto; max-width:100% }
+.hero-mark { width:clamp(142px,23svh,200px) }
+.hero-collage { display:none }
+.counter-caption { color:#714b59 }
+.counter-item { background:linear-gradient(155deg,#fffdfbd9,#ffd8e4a6) }
+.counter-label { white-space:nowrap }
+.timeline { padding-right:8px }
+.memory-photo { background:linear-gradient(135deg,#f9c9d2,#ffeacb) }
+
+.memory-body:has(.memory-title:empty):has(.memory-text:empty) { padding:5px }
+.memory-dot { background:#fff6e6; box-shadow:0 0 0 4px #fff6eca6 }
+.timeline::before { background:linear-gradient(transparent,#b54966a6 2%,#ba5477a6 97%,transparent); top:0 }
+.quiz-card.glass { background:#fffbf6db }
+.letter-section .container { padding:36px 22px; background:#fff7eab8; border:1px solid #fff; box-shadow:var(--shadow); border-radius:30px }
+.section-heading h2 { overflow-wrap:anywhere }
+.section-description { color:#69434e }
+@media(max-width:767px) {
+  .edge { opacity:.36; width:96px }
+  .garden::before { inset:6px; border-radius:16px }
+  .timeline { row-gap:42px }
+  .hero-content { width:min(calc(100% - 28px),580px) }
+  .hero-title { font-size:clamp(39px,12vw,62px) }
+  .hero-anniversary { font-size:clamp(27px,8.5vw,39px) }
+  .memory-text { font-size:22px }
+  .letter-section { padding-top:42px }
+}
+@media(min-width:768px) {
+  .container,.memories .container,.quiz-section .container,.letter-section .container {
+    width:var(--page); max-width:1200px; min-width:0;
+  }
+  .hero { display:grid; grid-template-columns:minmax(0,49fr) minmax(0,51fr);
+    gap:2.5%; padding-inline:max(4.5%,calc((100% - 1200px)/2)); align-items:center }
+  .hero-content { width:100%; padding:clamp(26px,3vw,44px) clamp(19px,3vw,46px) 24px }
+  .hero-title { font-size:clamp(53px,6.1vw,86px); line-height:.97 }
+  .hero-mark { width:clamp(140px,20vh,204px); margin-bottom:0 }
+  .hero-anniversary { font-size:clamp(31px,3.8vw,48px) }
+  .hero-subtitle { width:410px; font-size:clamp(14px,1.3vw,17px) }
+  .hero-date { margin-bottom:14px }
+  .counter-wrapper.glass { width:100%; max-width:510px }
+  .counter-value,#days { font-size:clamp(30px,3.45vw,47px) }
+  .counter-caption,.counter-label,.scroll-link { font-size:clamp(11px,1vw,13px) }
+  .hero-collage { display:block; position:relative; width:100%; aspect-ratio:1/1.06; pointer-events:none; user-select:none }
+  .mini {
+    --turn:-10deg; position:absolute; margin:0; padding:2% 2% 2.4%; width:57%;
+    background:#fffcf5; box-shadow:0 1px 3px #633a4233,0 20px 34px -12px #78274052;
+    transform:rotate(var(--turn)); border-radius:3px; animation:album-arrive .95s both;
+  }
+  .mini:nth-child(1) { top:3%; left:4% }
+  .mini:nth-child(2) { --turn:11deg; top:14%; right:2%; width:51%; animation-delay:.14s }
+  .mini:nth-child(3) { --turn:-4deg; bottom:0; left:22%; width:54%; animation-delay:.25s }
+  .mini::before { content:""; position:absolute; height:7%; width:39%; background:#ecbc98be; top:-3.3%; left:32%; transform:rotate(4deg) }
+  .mini:nth-child(2)::before { background:#eba9b8cb; transform:rotate(-4deg) }
+  .mini:nth-child(3)::before { background:#f3d9b8d6 }
+  .mini-image { position:relative; display:grid; place-items:center; aspect-ratio:1.04; overflow:hidden; background:radial-gradient(circle at 38% 35%,#fff4da,#f2adc2) }
+  .mini-image svg { width:45%; height:auto; fill:#cc608275 }
+  .mini-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+  .mini figcaption { font:500 clamp(20px,2.1vw,31px)/1.1 var(--hand); color:#8d3e56; padding-top:5%; text-align:center }
+  .album-heart { position:absolute; width:23%; height:auto; bottom:8%; right:3%; transform:rotate(17deg); filter:drop-shadow(0 6px 6px #8e3f5c29) }
+  .album-shine { position:absolute; width:16%; left:2%; bottom:13%; height:auto }
+  @keyframes album-arrive { from {opacity:0; transform:translateY(17px) rotate(0)} to {opacity:1; transform:rotate(var(--turn))} }
+  /* Два снимка в каждом ряду. Смещение не влияет на порядок чтения. */
+  .timeline {
+    --shift:clamp(100px,12vw,170px); --half-gap:clamp(32px,4vw,60px);
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:calc(2 * var(--half-gap)); row-gap:clamp(52px,6vw,86px);
+    padding:12px 0 var(--shift); align-items:start;
+  }
+  .timeline .memory { grid-row:auto; margin:0; grid-column:1 }
+  .timeline .memory:nth-child(even) { grid-column:2; top:var(--shift) }
+  .timeline .memory:not(:first-child) { margin-top:0 }
+  .timeline .memory:nth-child(odd) .memory-dot { left:auto; right:calc(-1 * var(--half-gap) - 8.5px) }
+  .timeline .memory:nth-child(even) .memory-dot { right:auto; left:calc(-1 * var(--half-gap) - 8.5px) }
+  .memory-dot::before { content:""; width:calc(var(--half-gap) - 16px); position:absolute; right:100%; border-top:1px dashed #ae4c6991 }
+  .memory:nth-child(even) .memory-dot::before { left:100%; right:auto }
+  .memory-card.glass { padding:clamp(14px,1.6vw,23px) }
+  .memory-month { font-size:clamp(23px,2.35vw,32px) }
+  .memory-year { font-size:13px }
+  .memory-title { font-size:clamp(29px,2.7vw,39px) }
+  .memory-photo { aspect-ratio:4/5 }
+  .timeline-ending p { max-width:730px }
+  .section-description { max-width:580px; font-size:16px }
+  .quiz-section .container { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); gap:5%; align-items:center }
+  .quiz-section .section-heading { margin:0; text-align:left }
+  .quiz-section .section-heading h2 { font-size:clamp(40px,4.6vw,64px) }
+  .quiz-section .section-description { margin-inline:0 }
+  .letter-section .container { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:22px 4%; padding:60px 5%; align-items:center }
+  .letter-section .section-heading { margin:0 }
+  .letter-section .envelope-wrapper { grid-row:1/3; margin:auto; transform:scale(1.25) }
+  .letter-section .letter-button { justify-self:center }
+}
+@media(min-width:1450px) {
+  .edge-note { display:block; position:absolute; top:54%; left:1.5vw; padding:6px 14px;
+    background:#fff4dbed; font:500 23px/1.2 var(--hand); border:1px dashed #b96a58a8;
+    border-radius:4px; box-shadow:0 4px 10px #95455619; transform:rotate(-12deg); color:#9a415a }
+  .edge-note.end { left:auto; right:1.6vw; top:39%; transform:rotate(11deg) }
+}
+@media(prefers-reduced-motion:reduce) {
+  body::before,.mini,.hero-mark .jewel { animation:none }
+  .memory-card.glass { transition:none }
+}
+
+</style>
 </head>
 
 <body>
@@ -1717,6 +1996,55 @@
 
   <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="paint" cx=".28" cy=".35" r=".75">
+        <stop stop-color="#f8a6af"/><stop offset=".65" stop-color="#da6380"/><stop offset="1" stop-color="#bb3f65"/>
+      </radialGradient>
+      <linearGradient id="herb" x2="1" y2="1">
+        <stop stop-color="#c66474"/><stop offset="1" stop-color="#bc8056"/>
+      </linearGradient>
+      <symbol id="waterheart" viewBox="0 0 160 148">
+        <path d="M75 143Q5 86 6 46C7 8 50-8 80 32C116-20 174 19 146 73Q130 109 75 143" fill="url(#paint)" opacity=".55"/>
+        <path d="M81 135Q16 88 12 50C6 12 54 3 81 41C108 0 156 12 148 53Q144 90 81 135Z" fill="url(#paint)" opacity=".67"/>
+        <path d="M77 128C-32 31 44-13 81 46C128-8 192 43 77 128ZM31 48Q33 33 45 34" stroke="#fff1d3" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <path id="petal" d="M0 0Q-16-29 1-52Q19-24 0 0Z" fill="url(#herb)"/>
+      <symbol id="branch" viewBox="0 0 180 360">
+        <path d="M6 352Q112 260 100 79M79 230Q138 192 145 147M96 165Q66 140 51 98M54 280Q52 232 24 198" fill="none" stroke="#ad6b49" stroke-width="2.3"/>
+        <g opacity=".77">
+          <use href="#petal" transform="translate(101 98) rotate(19) scale(1.35)"/>
+          <use href="#petal" transform="translate(101 122) rotate(-25)"/>
+          <use href="#petal" transform="translate(96 168) rotate(40)"/>
+          <use href="#petal" transform="translate(93 192) rotate(-46)"/>
+          <use href="#petal" transform="translate(79 225) rotate(-36)"/>
+          <use href="#petal" transform="translate(62 270) rotate(62) scale(1.3)"/>
+          <use href="#petal" transform="translate(44 303) rotate(-26)"/>
+          <use href="#petal" transform="translate(137 173) rotate(20) scale(.8)"/>
+          <use href="#petal" transform="translate(119 196) rotate(78) scale(.8)"/>
+          <use href="#petal" transform="translate(70 138) rotate(-55) scale(.75)"/>
+        </g>
+        <g fill="#c2556e"><circle cx="49" cy="94" r="7"/><circle cx="23" cy="195" r="8"/><circle cx="35" cy="186" r="5"/></g>
+      </symbol>
+      <symbol id="stars" viewBox="0 0 100 138">
+        <path fill="#bb7833" d="M30 0Q32 37 56 40Q32 43 30 80Q28 43 4 40Q28 37 30 0M75 63Q77 90 95 92Q77 94 75 121Q73 94 55 92Q73 90 75 63"/>
+        <g fill="#fffdf3"><circle cx="77" cy="26" r="5"/><circle cx="28" cy="124" r="5"/><circle cx="44" cy="100" r="3"/></g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="garden" aria-hidden="true">
+    <div class="edge">
+      <svg class="wash" viewBox="0 0 160 148"><use href="#waterheart"/></svg>
+      <svg class="stars" viewBox="0 0 100 138"><use href="#stars"/></svg>
+      <svg class="sprig" viewBox="0 0 180 360"><use href="#branch"/></svg>
+    </div>
+    <div class="edge right">
+      <svg class="wash" viewBox="0 0 160 148"><use href="#waterheart"/></svg>
+      <svg class="stars" viewBox="0 0 100 138"><use href="#stars"/></svg>
+      <svg class="sprig" viewBox="0 0 180 360"><use href="#branch"/></svg>
+    </div>
+    <span class="edge-note" id="stampDate"></span><span class="edge-note end">love ♡</span>
+  </div>
   <main>
     <!-- ==========================================
          ГЛАВНЫЙ ЭКРАН
@@ -1726,55 +2054,46 @@
       <div class="hero-content">
 
         <div class="hero-mark" aria-hidden="true">
-          <svg viewBox="0 0 114 91" fill="none">
-            <defs>
-              <linearGradient id="heartGradient" x1="25" y1="10" x2="85" y2="78" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#f8c8d5"/>
-                <stop offset="1" stop-color="#eaa0b5"/>
-              </linearGradient>
-            </defs>
-
-            <g class="hero-heart">
-              <path
-                d="M57 77C48 70 21 51 21 32C21 19 30 12 41 12C49 12 54 16 57 23C61 16 66 12 74 12C85 12 94 20 94 32C94 51 67 70 57 77Z"
-                fill="url(#heartGradient)"
-                fill-opacity=".72"
-              />
-
-              <path
-                d="M57 77C48 70 21 51 21 32C21 19 30 12 41 12C49 12 54 16 57 23C61 16 66 12 74 12C85 12 94 20 94 32C94 51 67 70 57 77Z"
-                stroke="#ce7892"
-                stroke-width="1.25"
-                stroke-linejoin="round"
-              />
-
-              <path
-                d="M30 33C30 25 36 20 43 21"
-                stroke="#fff9f9"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-
-              <path
-                d="M57 62C50 57 37 47 37 38C37 31 42 28 47 28C52 28 55 31 57 35C59 31 62 28 67 28C72 28 77 31 77 38C77 47 64 57 57 62Z"
-                stroke="#fff9f9"
-                stroke-opacity=".95"
-                stroke-width="1.4"
-                stroke-linejoin="round"
-              />
-            </g>
-
-            <g stroke="#ce7892" stroke-width="1.2" stroke-linecap="round">
-              <path d="M10 19v12M4 25h12"/>
-              <path d="M102 57v14M95 64h14"/>
-              <path d="M94 3v8M90 7h8"/>
-              <path d="M20 70v7M16.5 73.5h7"/>
-            </g>
-
-            <circle cx="13" cy="48" r="1.6" fill="#e1a0b3"/>
-            <circle cx="104" cy="34" r="1.7" fill="#e1a0b3"/>
-            <circle cx="78" cy="81" r="1.3" fill="#e1a0b3"/>
-          </svg>
+          
+  <svg viewBox="0 0 260 147" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldThread" x1="0" y1="0" x2=".95" y2=".6">
+        <stop stop-color="#b07145"/><stop offset=".27" stop-color="#ffe4a0"/>
+        <stop offset=".52" stop-color="#b57037"/><stop offset=".78" stop-color="#ffdea2"/><stop offset="1" stop-color="#af6639"/>
+      </linearGradient>
+      <radialGradient id="berry" cx="30%" cy="23%" r="80%">
+        <stop stop-color="#ffcad2"/><stop offset=".45" stop-color="#f18ba4"/>
+        <stop offset=".86" stop-color="#c34667"/><stop offset="1" stop-color="#902944"/>
+      </radialGradient>
+      <linearGradient id="silk" x1="0" y1="0" x2=".12" y2="1">
+        <stop stop-color="#e8819b"/><stop offset=".4" stop-color="#ffe0e4"/><stop offset="1" stop-color="#d47289"/>
+      </linearGradient>
+      <path id="locket" d="M130 131 C115 117 86 100 86 77 C86 55 113 46 130 66 C147 46 174 55 174 77 C174 100 145 117 130 131Z"/>
+      <path id="glint" d="M0-11 Q1-1 7 0 Q1 1 0 11 Q-1 1-7 0 Q-1-1 0-11" fill="#d69c54"/>
+      <g id="bowHalf" stroke="#b65a73" stroke-width=".92" stroke-linejoin="round">
+        <path d="M129 38C85 35 81 72 51 71Q34 71 20 57Q31 75 29 82Q38 77 51 78C87 78 90 43 129 44Z" fill="url(#silk)"/>
+        <path d="M127 41C107 39 85 60 77 64" stroke="#fff4e9"/>
+        <path d="M128 37C106 9 77 3 72 22Q64 47 128 43Z" fill="url(#silk)"/>
+        <path d="M123 40C104 29 77 22 75 31Q77 43 123 40Z" fill="#b35472"/>
+        <path d="M122 37Q88 4 76 22" stroke="#fff3ef" stroke-width="1.6"/>
+      </g>
+    </defs>
+    <use href="#glint" transform="translate(52 42) scale(.85)"/>
+    <use href="#glint" transform="translate(196 97) scale(.74)"/>
+    <use href="#glint" transform="translate(214 30) scale(1.05)"/>
+    <use href="#glint" transform="translate(71 99) scale(.52)"/>
+    <g fill="#c99257"><circle cx="40" cy="93" r="1.4"/><circle cx="204" cy="44" r="1.5"/><circle cx="181" cy="115" r="1.4"/></g>
+    <g class="jewel">
+      <use href="#locket" transform="translate(0 3)" fill="#b36b43" stroke="#ad7148" stroke-width="3"/>
+      <use href="#locket" fill="url(#berry)" stroke="url(#goldThread)" stroke-width="5"/>
+      <use href="#locket" transform="translate(13 9) scale(.9)" stroke="#ffedcd" stroke-width="1.1"/>
+      <path d="M97 77Q100 65 111 66" stroke="#fff5ed" stroke-width="4" stroke-linecap="round"/>
+      <use href="#glint" transform="translate(145 91) scale(.65)" style="filter:brightness(1.65)"/>
+    </g>
+    <ellipse cx="130" cy="53" rx="6" ry="10" stroke="url(#goldThread)" stroke-width="3.5"/>
+    <use href="#bowHalf"/><use href="#bowHalf" transform="translate(260 0) scale(-1 1)"/>
+    <rect x="122" y="31" width="16" height="17" rx="5" fill="url(#silk)" stroke="#b65a73"/>
+  </svg>
         </div>
 
         <div class="hero-date" id="heroDate"></div>
@@ -1826,6 +2145,10 @@
             <use href="#icon-arrow-down"></use>
           </svg>
         </a>
+      </div>
+      <div class="hero-collage" id="albumCover" aria-hidden="true">
+        <svg class="album-heart" viewBox="0 0 160 148"><use href="#waterheart"/></svg>
+        <svg class="album-shine" viewBox="0 0 100 138"><use href="#stars"/></svg>
       </div>
     </section>
 
@@ -3268,6 +3591,59 @@
     initializeQuiz();
     initializeLetter();
     initializeScrollAnimations();
+
+    // Снимки для обложки берутся из того же списка, что и таймлайн.
+    function decorateAlbum() {
+      const date = CONFIG.startDate.slice(0,10).split("-").reverse().join(".");
+      $("stampDate").textContent = "♡ " + date;
+      const desktop = window.matchMedia("(min-width: 768px)");
+      const collage = $("albumCover");
+      function fillCover() {
+        if (!desktop.matches || collage.querySelector("figure")) return;
+        const entries = CONFIG.months;
+        const photos = document.createDocumentFragment();
+        for (const i of new Set([0, Math.floor(entries.length/2), entries.length-1])) {
+          const item = entries[i];
+          if (!item) continue;
+          const frame = document.createElement("figure");
+          frame.className = "mini";
+          const mat = document.createElement("div");
+          mat.className = "mini-image";
+          mat.appendChild(createIcon("heart",""));
+          const picture = document.createElement("img");
+          picture.alt = "";
+          picture.decoding = "async";
+          picture.style.objectPosition = item.position || "center";
+          picture.addEventListener("error", () => picture.remove(), {once:true});
+          picture.src = item.photo;
+          mat.appendChild(picture);
+          const caption = document.createElement("figcaption");
+          caption.textContent = i === 0 ? date : item.label.split("•").pop().trim() + " ♡";
+          frame.append(mat,caption);
+          photos.appendChild(frame);
+        }
+        collage.prepend(photos);
+      }
+      fillCover();
+      if (desktop.addEventListener) desktop.addEventListener("change",fillCover);
+      else desktop.addListener(fillCover);
+
+      document.querySelectorAll(".memory-card").forEach(card => {
+        card.tabIndex = 0;
+        card.setAttribute("role","button");
+        card.setAttribute("aria-pressed","false");
+        const toggle = () => card.setAttribute("aria-pressed",String(card.classList.toggle("is-lifted")));
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) toggle();
+          }
+        });
+      });
+    }
+    decorateAlbum();
+
   </script>
 
 </body>
