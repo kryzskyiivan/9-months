@@ -1666,6 +1666,207 @@
       }
     }
   </style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap">
+<style id="love-paper-style">
+/* Бумага, свет и блики */
+:root {
+  --hand: "Caveat","Segoe Print",cursive;
+  --text: #502738;
+  --muted: #795765;
+  --rose-dark: #a23e60;
+  --rose-deep: #7d2947;
+  --rose: #ce6989;
+  --glass: rgba(255,253,249,.7);
+}
+html { overflow-x:clip }
+body { isolation:isolate; background:#fff6ee; overflow-x:clip }
+body::before, body::after {
+  content:""; position:fixed; inset:-10%; pointer-events:none; z-index:-3;
+  background:
+    radial-gradient(ellipse 42% 48% at 18% 24%, #f6bed2a8, transparent),
+    radial-gradient(ellipse 35% 45% at 92% 70%, #f7bfd28f, transparent),
+    radial-gradient(ellipse at 42% 55%, #fffdf6, transparent 75%),
+    linear-gradient(148deg,#fff1f4,#fff2dd 72%,#ffe8ec);
+  animation: softMorning 22s ease-in-out infinite alternate;
+}
+body::after {
+  z-index:-2;
+  background:
+    radial-gradient(ellipse 24% 31% at 13% 70%, #ffefcbd9,transparent),
+    radial-gradient(ellipse 27% 32% at 70% 22%, #fffdf3,transparent),
+    radial-gradient(ellipse 27% 30% at 57% 94%, #ffd1de88,transparent);
+  animation: softMorning 17s -8s ease-in-out infinite alternate-reverse;
+}
+@keyframes softMorning {
+  from { transform:translate3d(-5%, -3%, 0); opacity:.72 }
+  to { transform:translate3d(5%, 4%, 0); opacity:1 }
+}
+.floating-hearts { z-index:-1 }
+.floating-heart { color:#bc436d; animation-name:paperFloat }
+.floating-heart:nth-child(even) {
+  background:#cc8b48; clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}
+.floating-heart:nth-child(even) svg { display:none }
+.floating-heart:nth-child(n+15) { display:none }
+@keyframes paperFloat {
+  0%,100% { opacity:0 }
+  0% { transform:translate3d(0,0,0) scale(.5) }
+  20%,70% { opacity:.19 }
+  50% { transform:translate3d(var(--drift),-57vh,0) scale(.85) rotate(-17deg); opacity:.28 }
+  100% { transform:translate3d(0,-115vh,0) scale(.55) rotate(25deg) }
+}
+/* Подвеска и циферблат */
+.hero { padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom)) }
+.hero-mark { width:clamp(170px,28svh,260px); height:auto; aspect-ratio:260/147; margin-bottom:8px }
+.hero-mark .jewel { transform-origin:130px 88px; animation:jewelBeat 3s ease-in-out infinite; }
+@keyframes jewelBeat {
+  0%,40%,100% { transform:scale(1) }
+  12% { transform:scale(1.065) }
+  22% { transform:scale(1.01) }
+  29% { transform:scale(1.04) }
+}
+.hero-date {
+  border:none; background:none; padding:0; margin-bottom:18px;
+  font-size:11px; font-weight:700; letter-spacing:.2em; gap:13px;
+}
+.hero-date::before,.hero-date::after { width:33px; height:1px; border-radius:0; background:#c97f8f99 }
+.hero-title { font-size:clamp(30px,9.7vw,69px); line-height:1.04; letter-spacing:-.036em }
+.hero-title .ampersand { margin-block:3px 6px; font-size:.75em }
+.hero-anniversary,.timeline-ending p,.letter-signature {
+  font:500 clamp(31px,8.6vw,43px)/1.14 var(--hand); color:var(--rose-dark);
+}
+.hero-anniversary { margin-top:18px; transform:rotate(-2deg) }
+.hero-subtitle { margin-top:10px; text-wrap:balance }
+.hero-subtitle:empty,.hero-anniversary:empty,.memory-title:empty,.memory-text:empty,.section-description:empty { display:none }
+.counter-wrapper.glass {
+  background:none; border:none; box-shadow:none; padding:0;
+  backdrop-filter:none; -webkit-backdrop-filter:none; margin-top:26px;
+}
+.counter-caption { margin:0 0 12px; font-weight:600; letter-spacing:.035em }
+.counter { align-items:center; gap:clamp(1px, .7vw, 5px) }
+.counter-item {
+  padding:15px 0 13px; gap:6px; border-radius:19px;
+  border:1px solid #fff; background:linear-gradient(145deg,#fffefaed,#fff8fa75);
+  box-shadow:inset 0 0 17px #ffffffc9,0 2px 3px #8e28400b,0 12px 24px #a0385d14,0 0 20px #fff9f6b3;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.counter-separator { font-size:23px; color:#b75472; padding-bottom:17px }
+.counter-label { color:#80505b; font-weight:600 }
+.counter-value { font-size:clamp(29px,8.5vw,43px); letter-spacing:-.025em }
+#days { font-size:clamp(26px,8.5vw,43px) }
+#seconds { color:#b83d62 }
+.scroll-link { margin-top:25px }
+@media(max-height:710px) {
+  .hero-mark { width:155px }
+  .hero-date,.hero-mark { margin-bottom:9px }
+  .hero-anniversary,.counter-wrapper.glass,.scroll-link { margin-top:15px }
+  .counter-item { padding-block:11px }
+}
+/* Отпечатки с бумажным скотчем */
+.timeline { gap:52px; padding-right:5px }
+.memory { --tilt:-1.45deg; --strip:-6deg; --tape:#ecc3c0bd; min-width:0 }
+.memory:nth-child(even) { --tilt:1.35deg; --strip:6deg; --tape:#e9d3a9ba }
+.memory:nth-child(3n) { --strip:1deg; --tape:#edbdcead }
+.memory-card.glass {
+  display:flex; flex-direction:column; padding:clamp(11px,3vw,16px);
+  border:1px solid #fff; border-radius:6px; background:linear-gradient(135deg,#fff 20%,#fffcf6);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  box-shadow:0 1px 2px #4e25301c,0 5px 8px -4px #7f433c35,0 19px 34px -15px #8b405c47;
+  transform:rotate(var(--tilt)); transition:transform .47s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+  cursor:pointer; outline-offset:6px;
+}
+.memory-card::before {
+  content:""; position:absolute; z-index:1; top:-11px; left:50%; width:29%; height:24px;
+  transform:translateX(-50%) rotate(var(--strip)); pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 2px,#ffffff31 2px 3px),var(--tape);
+  clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,1% 100%,2% 76%,0 53%,2% 30%);
+}
+.memory-photo { order:-1; border-radius:3px; aspect-ratio:4/5 }
+.memory-header { padding:15px 5px 0; gap:5px; align-items:baseline }
+.memory-month { font:600 clamp(21px,5.75vw,28px)/1.08 var(--hand); overflow-wrap:anywhere }
+.memory-year { color:#896574; font-size:10px }
+.memory-body { padding:6px 6px 12px }
+.memory-title { font:600 clamp(27px,7vw,34px)/1.1 var(--hand); overflow-wrap:anywhere }
+.memory-text { font:400 clamp(22px,5.75vw,26px)/1.22 var(--hand); color:#624350; margin-top:5px }
+.memory-card.is-lifted,.memory-card:focus-visible {
+  transform:translateY(-7px) rotate(0);
+  box-shadow:0 3px 7px #56262c14,0 26px 40px -13px #9139584a;
+}
+@media(hover:hover) and (pointer:fine) {
+  .memory-card.glass:hover { transform:translateY(-7px) rotate(0); box-shadow:0 3px 7px #56262c14,0 26px 40px -13px #9139584a }
+}
+@media(min-width:760px) {
+  .timeline { gap:0 62px; padding:0 }
+  .memory { grid-row:var(--row); align-self:start }
+  .memory:not(:first-child) { margin-top:-86px }
+  .memory:nth-child(even) { grid-column:2 }
+}
+.quiz-card.glass { box-shadow:inset 0 0 0 5px #fff9,0 16px 50px #96405f17 }
+.feedback-title,.letter-title { font:600 30px/1.1 var(--hand) }
+.letter-title { font-size:clamp(34px,9vw,46px) }
+.primary-button { background:linear-gradient(150deg,#c45b7e,#a63759) }
+/* Складной конверт */
+.mail-art {
+  position:relative; display:block; margin:30px auto 42px; width:min(216px,68vw);
+  aspect-ratio:1.55; padding:0; border-radius:7px; perspective:850px;
+  background:#dc8fa2; transform:rotate(-5deg);
+  box-shadow:0 6px 6px -4px #90365c33,0 22px 33px -8px #9a466238;
+  transition:transform .4s;
+}
+.mail-art:hover,.mail-art:focus-visible,.mail-art.opening { transform:rotate(0) translateY(-4px) }
+.mail-art > span { position:absolute; inset:0; border-radius:6px; pointer-events:none }
+.mail-art .sheet {
+  inset:8% 7% 7%; display:grid; justify-items:center; align-content:start; gap:7px;
+  background:linear-gradient(115deg,#fffefa,#fff2dd); border:4px double #ddc5a5;
+  box-shadow:0 2px 6px #6a314a2e; transition:transform .46s cubic-bezier(.15,.83,.3,1) .38s;
+}
+.sheet svg { margin-top:10px; width:24px; height:24px; fill:#c75379 }
+.sheet::after { content:""; width:60%; height:12px; border-block:1px solid #deb9aa }
+.mail-art .pocket {
+  z-index:2; background:linear-gradient(110deg,#fbd7df,#efa7b9);
+  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);
+}
+.mail-art .fold {
+  z-index:2; background:linear-gradient(160deg,#fff2ea,#f7bdce);
+  clip-path:polygon(0 100%,50% 38%,100% 100%);
+}
+.mail-art .flap {
+  z-index:3; transform-origin:50% 0; background:linear-gradient(166deg,#ffe4e4,#efa2b8);
+  clip-path:polygon(0 0,100% 0,100% 3%,50% 62%,0 3%);
+  transition:transform .58s cubic-bezier(.22,.6,.34,1), z-index 0s .26s;
+}
+.mail-art .stamp {
+  inset:54% auto auto 50%; z-index:4; display:grid; place-items:center;
+  width:21%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:48% 52% 47% 53%;
+  border:3px solid #b8465a; outline:1px solid #922f43; background:radial-gradient(at 25% 15%,#d96875,#9a293f);
+  box-shadow:inset 1px 2px 4px #722536aa,inset -2px -1px 1px #ffafa480,1px 4px 5px #8e3d4d44;
+  transition:opacity .2s,transform .28s;
+}
+.stamp svg { width:55%; height:55%; fill:#ffd6b5; filter:drop-shadow(0 1px 1px #77132d) }
+.mail-art.opening .stamp { opacity:0; transform:translate(-50%,-60%) scale(.66) }
+.mail-art.opening .flap { transform:rotateX(180deg); z-index:0 }
+.mail-art.opening .sheet { transform:translateY(-69%); z-index:1 }
+.letter-paper { outline:1px solid #c288673d; outline-offset:-10px }
+.letter-section { padding-top:100px; padding-bottom:46px }
+.letter-dialog[open]:not(.closing) { animation:unfoldPaper .54s cubic-bezier(.21,.7,.21,1) both }
+@keyframes unfoldPaper {
+  from { transform:translateY(12vh) rotate(-3deg) scale(.8); opacity:0 }
+  to { transform:none; opacity:1 }
+}
+.hug-wrap { text-align:center; padding:0 15px 25px }
+.hug-action { font-size:13px; padding:12px 17px; box-shadow:0 4px 14px #b15d7312 }
+.hug-action svg { width:19px; height:19px; fill:#cc6081 }
+.hug-message { margin:10px auto 0; min-height:2.5em; color:var(--rose-dark); font:500 25px/1.15 var(--hand) }
+.hug-flight { position:fixed; inset:0; pointer-events:none; z-index:1100; overflow:hidden }
+.hug-flight svg { position:absolute; left:0; top:0; opacity:0 }
+@media(prefers-reduced-motion:reduce) {
+  body::before,body::after,.hero-mark .jewel,.letter-dialog[open]:not(.closing) { animation:none }
+  .mail-art,.mail-art > span,.memory-card.glass { transition:none }
+  .mail-art.opening .sheet,.mail-art.opening .flap { transform:none }
+}
+</style>
+
 </head>
 
 <body>
@@ -3269,6 +3470,168 @@
     initializeLetter();
     initializeScrollAnimations();
   </script>
+
+
+<script id="love-paper-interactions">
+(() => {
+  "use strict";
+  const one = selector => document.querySelector(selector);
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heart = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"></use></svg>';
+  const jewel = one(".hero-mark");
+  if (jewel) jewel.innerHTML = `
+  <svg viewBox="0 0 260 147" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldThread" x1="0" y1="0" x2=".95" y2=".6">
+        <stop stop-color="#b07145"/><stop offset=".27" stop-color="#ffe4a0"/>
+        <stop offset=".52" stop-color="#b57037"/><stop offset=".78" stop-color="#ffdea2"/><stop offset="1" stop-color="#af6639"/>
+      </linearGradient>
+      <radialGradient id="berry" cx="30%" cy="23%" r="80%">
+        <stop stop-color="#ffcad2"/><stop offset=".45" stop-color="#f18ba4"/>
+        <stop offset=".86" stop-color="#c34667"/><stop offset="1" stop-color="#902944"/>
+      </radialGradient>
+      <linearGradient id="silk" x1="0" y1="0" x2=".12" y2="1">
+        <stop stop-color="#e8819b"/><stop offset=".4" stop-color="#ffe0e4"/><stop offset="1" stop-color="#d47289"/>
+      </linearGradient>
+      <path id="locket" d="M130 131 C115 117 86 100 86 77 C86 55 113 46 130 66 C147 46 174 55 174 77 C174 100 145 117 130 131Z"/>
+      <path id="glint" d="M0-11 Q1-1 7 0 Q1 1 0 11 Q-1 1-7 0 Q-1-1 0-11" fill="#d69c54"/>
+      <g id="bowHalf" stroke="#b65a73" stroke-width=".92" stroke-linejoin="round">
+        <path d="M129 38C85 35 81 72 51 71Q34 71 20 57Q31 75 29 82Q38 77 51 78C87 78 90 43 129 44Z" fill="url(#silk)"/>
+        <path d="M127 41C107 39 85 60 77 64" stroke="#fff4e9"/>
+        <path d="M128 37C106 9 77 3 72 22Q64 47 128 43Z" fill="url(#silk)"/>
+        <path d="M123 40C104 29 77 22 75 31Q77 43 123 40Z" fill="#b35472"/>
+        <path d="M122 37Q88 4 76 22" stroke="#fff3ef" stroke-width="1.6"/>
+      </g>
+    </defs>
+    <use href="#glint" transform="translate(52 42) scale(.85)"/>
+    <use href="#glint" transform="translate(196 97) scale(.74)"/>
+    <use href="#glint" transform="translate(214 30) scale(1.05)"/>
+    <use href="#glint" transform="translate(71 99) scale(.52)"/>
+    <g fill="#c99257"><circle cx="40" cy="93" r="1.4"/><circle cx="204" cy="44" r="1.5"/><circle cx="181" cy="115" r="1.4"/></g>
+    <g class="jewel">
+      <use href="#locket" transform="translate(0 3)" fill="#b36b43" stroke="#ad7148" stroke-width="3"/>
+      <use href="#locket" fill="url(#berry)" stroke="url(#goldThread)" stroke-width="5"/>
+      <use href="#locket" transform="translate(13 9) scale(.9)" stroke="#ffedcd" stroke-width="1.1"/>
+      <path d="M97 77Q100 65 111 66" stroke="#fff5ed" stroke-width="4" stroke-linecap="round"/>
+      <use href="#glint" transform="translate(145 91) scale(.65)" style="filter:brightness(1.65)"/>
+    </g>
+    <ellipse cx="130" cy="53" rx="6" ry="10" stroke="url(#goldThread)" stroke-width="3.5"/>
+    <use href="#bowHalf"/><use href="#bowHalf" transform="translate(260 0) scale(-1 1)"/>
+    <rect x="122" y="31" width="16" height="17" rx="5" fill="url(#silk)" stroke="#b65a73"/>
+  </svg>`;
+
+  const seconds = one("#seconds");
+  if (seconds && seconds.animate) {
+    new MutationObserver(() => {
+      if (!still() && !document.hidden && seconds.getBoundingClientRect().bottom > 0) {
+        seconds.animate([
+          {transform:"translateY(2px)",opacity:.75},
+          {transform:"translateY(-1px)",opacity:1,offset:.55},
+          {transform:"translateY(0)"}
+        ], {duration:340, easing:"ease-out"});
+      }
+    }).observe(seconds,{childList:true,characterData:true,subtree:true});
+  }
+  document.querySelectorAll(".memory-card").forEach((photo,i) => {
+    photo.parentElement.style.setProperty("--row",i+1);
+    photo.tabIndex=0;
+    photo.setAttribute("role","button");
+    photo.setAttribute("aria-pressed","false");
+    const toggle=()=>{
+      const lifted=photo.classList.toggle("is-lifted");
+      photo.setAttribute("aria-pressed",String(lifted));
+    };
+    photo.addEventListener("click",toggle);
+    photo.addEventListener("keydown",event=>{
+      if(event.key==="Enter" || event.key===" ") {
+        event.preventDefault();
+        if (!event.repeat) toggle();
+      }
+    });
+  });
+  const oldEnvelope=one(".envelope-wrapper");
+  const opener=one("#openLetter");
+  const dialog=one("#letterDialog");
+  if(oldEnvelope && opener && dialog) {
+    const art=document.createElement("button");
+    art.className="mail-art";
+    art.type="button";
+    art.setAttribute("aria-label",opener.textContent.trim());
+    art.setAttribute("aria-controls",dialog.id);
+    art.setAttribute("aria-haspopup","dialog");
+    art.innerHTML='<span class="sheet">'+heart+'</span><span class="pocket"></span><span class="fold"></span><span class="flap"></span><span class="stamp">'+heart+'</span>';
+    oldEnvelope.replaceWith(art);
+    let pass=false, pending=false;
+    const reset=()=>{
+      art.classList.remove("opening");
+      pending=false;
+    };
+    const open=()=>{
+      if(pending || dialog.hasAttribute("open")) return;
+      pending=true;
+      art.classList.add("opening");
+      setTimeout(()=>{
+        pass=true;
+        try { opener.click() } finally { pass=false }
+        if(!dialog.hasAttribute("open")) reset();
+      },still()?0:810);
+    };
+    art.addEventListener("click",open);
+    opener.addEventListener("click",event=>{
+      if(pass) return;
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      open();
+    },true);
+    new MutationObserver(()=>{
+      if(!dialog.hasAttribute("open")) reset();
+    }).observe(dialog,{attributes:true,attributeFilter:["open"]});
+  }
+
+  // Новые подписи обнимашки вынесены отдельно, чтобы оставить CONFIG без изменений.
+  const hugLabel="Нажми, чтобы получить обнимашку";
+  const hugs=["Обнимаю крепко-крепко ♡","А вот ещё одна, с поцелуем!","Можно я ещё чуть-чуть тебя подержу? ♡"];
+  const wrap=document.createElement("div");
+  wrap.className="hug-wrap";
+  wrap.innerHTML='<button type="button" class="secondary-button hug-action">'+heart+'<span></span></button><p class="hug-message" role="status" aria-live="polite"></p>';
+  (one(".footer") || document.body).prepend(wrap);
+  const button=wrap.querySelector("button");
+  const message=wrap.querySelector("p");
+  button.querySelector("span").textContent=hugLabel;
+  let index=0, flight;
+  button.addEventListener("click",()=>{
+    message.textContent=hugs[index++ % hugs.length];
+    if(still() || !button.animate) return;
+    message.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:380});
+    if (flight) flight.remove();
+    const layer=document.createElement("div");
+    layer.className="hug-flight";
+    layer.setAttribute("aria-hidden","true");
+    flight=layer;
+    document.body.append(layer);
+    const rect=button.getBoundingClientRect();
+    const x=rect.left+rect.width/2, y=rect.top+rect.height/2;
+    const colors=["#dc4973","#f28dab","#ee688e","#b93563","#ffb5c5"];
+    for(let i=0;i<32;i++) {
+      const spark=button.querySelector("svg").cloneNode(true);
+      const size=10+Math.random()*18;
+      const dx=(Math.random()-.5)*Math.min(innerWidth*1.25,950);
+      const dy=(.15+Math.random()*.92)*Math.max(y,innerHeight*.63);
+      const tilt=(Math.random()-.5)*140;
+      const pose=(u,v,a,s)=>"translate3d("+u+"px,"+v+"px,0) rotate("+a+"deg) scale("+s+")";
+      Object.assign(spark.style,{width:size+"px",height:size+"px",fill:colors[i%colors.length]});
+      layer.append(spark);
+      spark.animate([
+        {transform:pose(x,y,0,.2),opacity:0},
+        {transform:pose(x+dx*.27,y-dy*.38,tilt*.3,1),opacity:.95,offset:.18},
+        {transform:pose(x+dx*.88,y-dy,tilt,.9),opacity:.85,offset:.72},
+        {transform:pose(x+dx,y-dy+44,tilt+30,.45),opacity:0}
+      ],{duration:1200+Math.random()*780,delay:Math.random()*200,easing:"ease-out"});
+    }
+    setTimeout(()=>layer.remove(),2250);
+  });
+})();
+</script>
 
 </body>
 </html>
